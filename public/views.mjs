@@ -49,7 +49,7 @@ export function renderOrthographic(svg,parts,view,selected,labels=true){
  const project=projections[view], boxes=parts.map(p=>[...project(p),p]);
  const ext=boxes.flatMap(([x,y,w,h])=>[[x,-y],[x+w,-y-h]]),t=fit(ext,W,H,95);
  for(const [x,y,w,h,p] of boxes){const a=t([x,-y-h]),b=t([x+w,-y]);
-   svg.append(el('rect',{x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:p.id===selected?'#d0e2fa':'#deebfa35',stroke:p.id===selected?'#236ee4':'#6285b0','stroke-width':p.id===selected?2.5:1.2,'stroke-linejoin':'round'}));
+   svg.append(el('rect',{x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1],fill:p.id===selected?'#d0e2fa':'#deebfa','fill-opacity':p.id===selected?1:.21,stroke:p.id===selected?'#236ee4':'#6285b0','stroke-width':p.id===selected?2.5:1.2,'stroke-linejoin':'round'}));
    if(labels&&b[0]-a[0]>25&&b[1]-a[1]>16)label(svg,(a[0]+b[0])/2,(a[1]+b[1])/2,p.id,{'text-anchor':'middle','font-size':11});
  }
  const maxX=Math.max(...boxes.map(([x,y,w])=>x+w)),maxY=Math.max(...boxes.map(([x,y,w,h])=>y+h)),a=t([0,-maxY]),b=t([maxX,0]);

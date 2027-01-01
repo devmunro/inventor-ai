@@ -13,6 +13,10 @@ Dimensions, component lists, isometric views and exportable CAD-friendly concept
 
 > **Scope and safety:** Inventor AI is a concept-planning tool, not a general-purpose CAD solver, structural engineer, slicer or certified manufacturing system. It intentionally models only four families of simple, non-load-bearing desktop objects using closed rectangular components. Do not use its outputs for weapons, safety-critical equipment, structural loads, medical devices, electrical housings, hazardous environments or regulated fabrication. Independently review dimensions, tolerances, material, joining and manufacturing methods; no fitness or printability guarantee is made.
 
+![Generated concept sheet, rendered directly from the drawing engine](examples/organiser-concept-sheet.svg)
+
+*Example concept sheet; this is a generated blueprint rather than a screenshot of the browser UI.*
+
 ## Contents
 
 - [Quickstart](#quickstart)
@@ -38,6 +42,8 @@ npm start
 ```
 
 Visit **http://127.0.0.1:4177**. If the repository has not yet been published, unpack the supplied source archive instead of cloning.
+
+For a single-file offline demo, run `npm run standalone` and open `artifacts/Inventor-AI-Offline-Studio.html` in a modern browser. The local AI provider is not available in that single file. To regenerate the example drawing, run `npm run example`.
 
 For a completely static demo:
 

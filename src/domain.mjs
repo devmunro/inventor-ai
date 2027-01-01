@@ -14,7 +14,7 @@ const NUMBERS = Object.keys(LIMITS);
 export class ValidationError extends Error { constructor(message) { super(message); this.name='ValidationError'; } }
 export function baseSpec(template='organiser') {
   const t=TEMPLATES[template];
-  if (!t) throw new ValidationError('Choose a supported desktop object.');
+  if (!Object.hasOwn(TEMPLATES,template)) throw new ValidationError('Choose a supported desktop object.');
   return { template, width:t.width, depth:t.depth, height:t.height, thickness:t.thickness, dividers:t.dividers };
 }
 export function validateSpec(input) {

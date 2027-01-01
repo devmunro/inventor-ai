@@ -12,10 +12,10 @@ export function validateRequest(body) {
 }
 export function demoProposal(req){
   const spec=baseSpec(req.template);
-  const triple=req.idea.match(/\b(\d{1,3})\s*[x×]\s*(\d{1,3})\s*[x×]\s*(\d{1,3})\s*(?:mm)?\b/i);
+  const triple=req.idea.match(/(?<![\w.])(-?\d+(?:\.\d+)?)\s*[x×]\s*(-?\d+(?:\.\d+)?)\s*[x×]\s*(-?\d+(?:\.\d+)?)\s*(?:mm)?\b/i);
   if(triple){[spec.width,spec.depth,spec.height]=triple.slice(1).map(Number);}
   for(const k of Object.keys(LIMITS)){
-    const m=req.idea.match(new RegExp('\\b'+k+'\\s*(?:of|=|:)?\\s*(\\d{1,3})(?:\\s*mm)?\\b','i'));
+    const m=req.idea.match(new RegExp('\\b'+k+'\\s*(?:of|=|:)?\\s*(-?\\d+(?:\\.\\d+)?)(?:\\s*mm)?\\b','i'));
     if(m)spec[k]=Number(m[1]);
   }
   if(req.template==='organiser'){
