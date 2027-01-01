@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#162339"/><title>Inventor AI • Concept Studio</title><link rel="stylesheet" href="/styles.css"/></head>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Project sidebar">
+  <a class="brand" href="/" aria-label="Inventor AI home"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>inventor<span class="brand-accent">.</span> <small>AI</small></span></a>
+  <div class="workspace-name"><span class="workspace-avatar">I</span><div><strong>My workspace</strong><small>Personal project space</small></div><span class="muted">⌄</span></div>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-link active" id="nav-project"><span>◫</span> Concept studio</button>
+  <button class="nav-link" id="nav-library"><span>▦</span> Template library <small>4</small></button>
+  <button class="nav-link" id="nav-settings"><span>⊞</span> Dimensions</button>
+  <div class="side-label project-label">YOUR PROJECT</div>
+  <div class="project-card"><span class="project-square"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5v9l-9 5-9-5zm0 0 9 5 9-5m-9 5v9" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.35"/></svg></span><div><strong id="projectName">Desk organiser</strong><small>Concept 001</small></div><span class="saved-dot" aria-label="Saved locally"></span></div>
+  <div class="side-label">QUICK START</div>
+  <div id="templates" class="template-list"></div>
+  <div class="sidebar-bottom"><span class="mode-dot"></span><span><strong>Prototype workspace</strong><small>No cloud storage</small></span></div>
+</aside>
+<main class="main" id="workspace">
+<header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Concept studio</strong></div><div class="top-actions"><span id="saved" class="save-state">● Local draft</span><button type="button" class="button secondary compact" id="reset">Reset</button><button class="button primary compact" id="export-jump" type="button">↓ Export files</button></div></header>
+<div class="content">
+<div class="page-heading"><div><div class="eyebrow"><span class="accent-line"></span> PRODUCT CONCEPT / 001</div><h1>Inventor Studio<span class="blue-dot">.</span></h1><p>Turn everyday ideas into clear, editable product blueprints.</p></div><div class="status-pill"><span></span> Concept only</div></div>
+<section class="idea-card" aria-labelledby="idea-title">
+  <div class="idea-icon">✧</div><div class="idea-content"><div class="idea-heading"><h2 id="idea-title">What do you want to make?</h2><span class="micro-tag" id="providerTag">OFFLINE DEMO</span></div><label class="sr-only" for="idea">Describe your everyday object</label><textarea id="idea" maxlength="500" rows="2" placeholder="e.g. A desk organiser, 220 x 130 x 55 mm, with 3 dividers">A compact desk organiser for stationery, 200 x 120 x 65 mm with 2 dividers.</textarea><div class="idea-footer"><label for="mode">Generation mode</label><select id="mode"><option value="demo">Offline demo</option><option value="local-ai" disabled>Local AI (Ollama)</option></select><button class="button primary" id="generate" type="button"><span>✧</span> Generate concept</button></div><div id="generationStatus" class="message" role="status" aria-live="polite">Template-based preview. Local AI requires a configured model.</div></div>
+</section>
+<div class="workbench">
+<section class="canvas-card" aria-label="Concept drawings">
+<div class="canvas-header"><div><span class="tiny-label">01 / BLUEPRINT CANVAS</span><h2 id="canvasTitle">Desk organiser</h2><div id="canvasMeta" class="subtle">Parametric assembly · mm</div></div><div class="canvas-header-tools"><button id="labels" class="button icon-button" aria-pressed="true" title="Toggle part labels">Labels</button><span class="unit">MM</span></div></div>
+<div class="tabs" id="view-tabs" role="group" aria-label="Drawing view"><button data-view="iso" class="selected" aria-pressed="true">◈ 3D assembly</button><button data-view="top" aria-pressed="false">Top</button><button data-view="front" aria-pressed="false">Front</button><button data-view="side" aria-pressed="false">Side</button></div>
+<div class="canvas-frame"><div class="canvas-overlay"><span id="viewLabel">ISOMETRIC · CONCEPT</span><span id="scaleLabel">1: AUTO</span></div><svg id="drawing" viewBox="0 0 800 525" role="img" aria-label="Isometric concept drawing"></svg><div class="canvas-key"><span class="key-dot"></span> <span>Component surfaces</span><span class="key-dash"></span><span>Dimension / guide</span></div></div>
+<div class="canvas-controls"><label for="explode"><span>Exploded view</span><small>Separate components</small></label><input type="range" min="0" max="100" value="32" id="explode"><output id="explodeValue" for="explode">32%</output><button class="button secondary compact" id="assembled">Assembled</button></div>
+</section>
+<aside class="inspector" id="parameters" aria-label="Dimension inspector">
+<div class="section-top"><div><span class="tiny-label">02 / PARAMETERS</span><h2>Dimensions</h2></div><span class="status-mini">LIVE</span></div>
+<p class="section-intro">Change the geometry. All drawings and part files update together.</p>
+<div class="parameter-grid" id="dimensionFields"></div><div class="field-error" role="alert" id="validationMessage"></div>
+<div class="info-block"><span class="info-icon">i</span><div><strong>Model constraints</strong><p>Safe desktop templates only. All values in millimetres; review fit and suitability before making.</p></div></div>
+<div class="metric-line"><span>Geometry check</span><strong id="geometryStatus">✓ Valid</strong></div><div class="metric-line"><span>Overall size</span><strong id="overallSize">200 × 120 × 65</strong></div>
+<div class="inspector-divider"></div>
+<div class="section-top"><div><span class="tiny-label">03 / COMPONENTS</span><h2>Parts list <span id="partCount" class="number-pill">7</span></h2></div></div>
+<div id="parts" class="parts-list"></div><p class="mini-note">Select a part to highlight it and export its closed mesh.</p>
+</aside>
+</div>
+<section class="export-section" id="exports"><div class="section-top"><div><span class="tiny-label">04 / HANDOFF</span><h2>Export concept files</h2></div><span class="status-mini neutral">CONCEPT ONLY</span></div><p class="section-intro">Shared dimensions, editable source data, and CAD-friendly output. The STL export contains one verified rectangular component, not the assembly.</p><div class="export-grid">
+<button class="export-card" data-export="svg"><span class="file-icon">SVG</span><span><strong>Blueprint SVG</strong><small>Current orthographic view</small></span><span class="download-arrow">↓</span></button>
+<button class="export-card" data-export="dxf"><span class="file-icon">DXF</span><span><strong>2D CAD projection</strong><small>Outlines in millimetres</small></span><span class="download-arrow">↓</span></button>
+<button class="export-card" data-export="stl"><span class="file-icon">STL</span><span><strong>Selected component</strong><small id="stlName">P01 · Base plate</small></span><span class="download-arrow">↓</span></button>
+<button class="export-card" data-export="obj"><span class="file-icon">OBJ</span><span><strong>Assembly mesh</strong><small>Separate component shells</small></span><span class="download-arrow">↓</span></button>
+<button class="export-card" data-export="json"><span class="file-icon">JSON</span><span><strong>Project data</strong><small>Editable parameters and BOM</small></span><span class="download-arrow">↓</span></button>
+</div>
+</section>
+<footer>INVENTOR AI v0.1 <span>•</span> Preliminary concept drawings, not certified manufacturing instructions. No fit, material, load, electrical or environmental guarantees.</footer>
+</div></main></div>
+<script type="module" src="/app.mjs"></script>
+</body></html>
