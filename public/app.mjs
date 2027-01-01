@@ -106,3 +106,13 @@ if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
 }
 
 import './photo.mjs';
+
+// Workspaces are mutually exclusive, preserving their local state while switching.
+function showWorkspace(mode){
+ const photo=mode==='photo';
+ $('photo-studio').hidden=!photo;$('parametric-workspace').hidden=photo;
+ $('mode-photo').setAttribute('aria-pressed',String(photo));$('mode-template').setAttribute('aria-pressed',String(!photo));
+ document.body.dataset.workspace=photo?'photo':'template';window.scrollTo({top:0,behavior:'instant'});
+}
+$('mode-photo').addEventListener('click',()=>showWorkspace('photo'));
+$('mode-template').addEventListener('click',()=>showWorkspace('template'));
