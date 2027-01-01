@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createProvider } from './provider.mjs';
 import { ValidationError } from './domain.mjs';
 
-const FILES={'/':['../public/index.html','text/html; charset=utf-8'],'/app.mjs':['../public/app.mjs','text/javascript; charset=utf-8'],'/styles.css':['../public/styles.css','text/css; charset=utf-8'],'/brief.mjs':['./brief.mjs','text/javascript; charset=utf-8'],'/domain.mjs':['./domain.mjs','text/javascript; charset=utf-8'],'/exports.mjs':['./exports.mjs','text/javascript; charset=utf-8'],'/views.mjs':['../public/views.mjs','text/javascript; charset=utf-8']};
+const FILES={'/':['../public/index.html','text/html; charset=utf-8'],'/app.mjs':['../public/app.mjs','text/javascript; charset=utf-8'],'/styles.css':['../public/styles.css','text/css; charset=utf-8'],'/brief.mjs':['./brief.mjs','text/javascript; charset=utf-8'],'/domain.mjs':['./domain.mjs','text/javascript; charset=utf-8'],'/exports.mjs':['./exports.mjs','text/javascript; charset=utf-8'],'/drawings.mjs':['./drawings.mjs','text/javascript; charset=utf-8'],'/views.mjs':['../public/views.mjs','text/javascript; charset=utf-8']};
 const headers={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'"};
 function reply(res,status,payload,type='application/json; charset=utf-8'){
   res.writeHead(status,{...headers,'Content-Type':type});

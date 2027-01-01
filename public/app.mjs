@@ -2,6 +2,7 @@ import {TEMPLATES,LIMITS,baseSpec,validateSpec,partsOf,verifyGeometry,boundsOf} 
 import {stlPart,objAssembly,dxfDrawing,svgDrawing} from './exports.mjs';
 import {renderIso,renderOrthographic} from './views.mjs';
 import {validateRequest,demoProposal} from './brief.mjs';
+import {drawingDetails,conceptDossier,componentDossier} from './drawings.mjs';
 const $=id=>document.getElementById(id);
 const storage='inventor-ai-concept-v1';
 let spec=baseSpec(),view='iso',selected='P01',explosion=32,labels=true;
@@ -51,6 +52,15 @@ function renderModel(){
   const sw=node('span',{cls:'part-swatch'}),info=node('span',{cls:'part-info'});info.append(node('strong',{text:p.name}),node('small',{text:[p.sx,p.sy,p.sz].map(x=>+x.toFixed(2)).join(' × ')+' mm'}));b.append(sw,info,node('span',{cls:'part-code',text:p.id}));b.addEventListener('click',()=>{selected=p.id;renderModel();$('parts').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});});$('parts').append(b);
  }
  const part=ps.find(p=>p.id===selected);$('stlName').textContent=part.id+' · '+part.name;
+ const detail=drawingDetails(spec),num=v=>Number(v.toFixed(3));
+ $('detailName').textContent=part.id+' · '+part.name;
+ $('detailDims').textContent=[part.sx,part.sy,part.sz].map(num).join(' × ')+' mm';
+ $('detailOrigin').textContent=[part.x,part.y,part.z].map(num).join(' / ')+' mm';
+ $('detailVolume').textContent=num(part.sx*part.sy*part.sz/1000)+' cm³';
+ $('assemblyVolume').textContent=num(detail.totalVolumeCm3)+' cm³';
+ $('detailCavity').textContent=detail.cavity?[detail.cavity.width,detail.cavity.depth,detail.cavity.height].map(num).join(' × ')+' mm':'Not applicable';
+ $('detailTolerance').textContent=detail.tolerance.warning;
+ $('detailSteps').replaceChildren(...detail.sequence.map(step=>node('li',{text:step})));
  document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
 }
 function changeTemplate(key){spec=baseSpec(key);selected='P01';$('idea').value=TEMPLATES[key].description;renderTemplates();renderFields();renderModel();setValidInput(true);$('providerTag').textContent='OFFLINE DEMO';status('Template loaded. Dimensions can be edited directly.');save();}
@@ -81,12 +91,14 @@ $('nav-settings').addEventListener('click',()=>$('parameters').scrollIntoView({b
 document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>{
  const ps=partsOf(spec),projection=view==='iso'?'top':view,file=spec.template;
  if(!validInput||!verifyGeometry(ps)){status('The model geometry could not be verified.',true);return;}
+ if(b.dataset.export==='dossier')download(file+'-dossier.svg',conceptDossier(spec),'image/svg+xml');
+ if(b.dataset.export==='part-detail')download(file+'-'+selected+'-detail.svg',componentDossier(spec,selected),'image/svg+xml');
  if(b.dataset.export==='svg')download(file+'-'+projection+'.svg',svgDrawing(spec,projection),'image/svg+xml');
  if(b.dataset.export==='dxf')download(file+'-'+projection+'.dxf',dxfDrawing(spec,projection),'application/dxf');
  if(b.dataset.export==='stl')download(file+'-'+selected+'.stl',stlPart(spec,selected),'model/stl');
  if(b.dataset.export==='obj')download(file+'-assembly.obj',objAssembly(spec),'model/obj');
  if(b.dataset.export==='csv'){const rows=['Part ID,Component,Width (mm),Depth (mm),Height (mm),Quantity',...ps.map(p=>[p.id,p.name,p.sx,p.sy,p.sz,1].map(v=>String(v)).join(','))];download(file+'-bill-of-materials.csv',rows.join('\n')+'\n','text/csv');}
- if(b.dataset.export==='json')download(file+'-project.json',JSON.stringify({version:1,units:'mm',spec,parts:ps,notice:'Concept only; no fabrication guarantees.'},null,2),'application/json');
+ if(b.dataset.export==='json')download(file+'-project.json',JSON.stringify({version:2,units:'mm',spec,parts:ps,details:drawingDetails(spec),notice:'Concept only; no fabrication guarantees.'},null,2),'application/json');
 }));
 renderTemplates();renderFields();renderModel();save();
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){

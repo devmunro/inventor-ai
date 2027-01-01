@@ -10,5 +10,5 @@ test('static build includes only public assets and uses relative module paths',a
  const app=await readFile('dist/app.mjs','utf8');
  assert(app.includes('demoProposal(request)'));
  assert(!app.includes('process.env'));
- for(const name of ['index.html','app.mjs','styles.css','views.mjs','domain.mjs','exports.mjs','brief.mjs'])assert((await readFile('dist/'+name)).length>0);
+ for(const name of ['index.html','app.mjs','styles.css','views.mjs','domain.mjs','exports.mjs','brief.mjs','drawings.mjs'])assert((await readFile('dist/'+name)).length>0);
 });
