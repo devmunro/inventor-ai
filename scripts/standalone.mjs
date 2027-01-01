@@ -2,7 +2,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-const files=['src/domain.mjs','src/brief.mjs','src/exports.mjs','src/drawings.mjs','public/views.mjs','public/app.mjs'];
+const files=['src/domain.mjs','src/brief.mjs','src/exports.mjs','src/drawings.mjs','public/views.mjs','src/photo-schema.mjs','src/photo-drawing.mjs','public/photo.mjs','public/app.mjs'];
 const modules=await Promise.all(files.map(read));
 const script=modules.map((s,i)=>'\n// '+files[i]+'\n'+s.replace(/^import .*?;\r?\n/gm,'').replace(/^export /gm,'')).join('\n');
 if(/^\s*(import|export)\s/m.test(script))throw Error('Unexpected module syntax');

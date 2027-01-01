@@ -20,3 +20,10 @@ The isometric renderer is a 2.5-D SVG projection, not orbitable CAD. No Boolean 
 - Per-component orthographic drawings, nominal XYZ dimensions, datum offsets, quantity and volume.
 - Assembly sequence, cavity and clear compartment dimensions, aggregate solid volume, and explicit tolerance-review notes.
 - Downloads as SVG, with detail data in the JSON project export. Dossiers are concept documentation; the example ±0.5 mm allowance is not a validated or assigned tolerance.
+
+## 0.3.0 — 2027-01-01
+
+- Opt-in image-to-concept analysis through a server-only Gemini vision adapter, with exact result validation and no automatic paid requests.
+- Responsive photographic blueprint studio with illustrative offline sample, gridded drafting sheet, separated symbolic component views and evidence register.
+- Relative image geometry (not measurements), optional user-entered reference note, observed/inferred visual labels and separate SVG/JSON exports.
+- Bounded payloads and response streams, fixed HTTPS endpoint, explicit consent, request throttling, no credential or image persistence; additional mocked API and security tests.

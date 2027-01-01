@@ -200,3 +200,9 @@ Built for iterative product concept exploration. Every component remains bounded
 ### Detailed blueprint dossier (v0.2)
 
 The live **Blueprint dossier** panel reports dimensions, datum offsets, solid volume, assembly cavity and a conceptual assembly sequence. Export the four-view SVG dossier with plan, front, right and hatched section A–A; the plan shows the mid-depth cutting plane. The component detail export contains three orthographic views at an auto-fitted scale and its location in the assembly. All measurements derive from the validated box geometry and update with the model. Each component has quantity one; volume is theoretical solid volume, not manufacturing material usage. The illustrated ±0.5 mm allowance is a planning example only, not an assigned tolerance or guaranteed fit. Joining, clearances, fasteners, materials and production suitability require independent engineering review. See [detailed dossier example](examples/organiser-dossier.svg) and [divider detail](examples/organiser-divider-detail.svg).
+
+## New in v0.3: photo intelligence
+
+Upload a photo of an everyday passive object to produce a conceptual component map, separated component study and evidence register via Gemini. The new blueprint has a dark navy drafting grid, white original linework, numbered regions, and a revision title block. Material/assembly hypotheses and image-relative geometry are explicitly labelled; one photo cannot establish exact sizes or hidden structures.
+
+The online preview runs the offline sample without calling an AI or uploading a photo. For real analysis, configure your server-only Gemini API key and a supported vision model in a private shell; run the local server and explicitly approve each image request. See [photo workflow, architecture, limitations and security](docs/photo-to-blueprint.md). Existing parametric templates, measured orthographic drawings and CAD-friendly exports are retained.

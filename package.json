@@ -1,6 +1,6 @@
 {
   "name": "inventor-ai-studio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Parametric concept studio for everyday desktop objects",
@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test",
-    "check": "node --check src/server.mjs && node --check public/app.mjs && node --check public/views.mjs && node --check src/brief.mjs && node --check src/drawings.mjs",
+    "check": "node --check src/server.mjs && node --check public/app.mjs && node --check public/views.mjs && node --check src/brief.mjs && node --check src/drawings.mjs && node --check src/gemini.mjs && node --check src/photo-schema.mjs && node --check src/photo-drawing.mjs && node --check public/photo.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
     "standalone": "node scripts/standalone.mjs",

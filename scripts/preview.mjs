@@ -1,6 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
-const files=new Map([['','text/html'],['index.html','text/html'],['styles.css','text/css'],...['app','domain','exports','views','brief'].map(x=>[x+'.mjs','text/javascript'])]);
+const files=new Map([['','text/html'],['index.html','text/html'],['styles.css','text/css'],...['app','domain','exports','views','brief','drawings','photo','photo-schema','photo-drawing'].map(x=>[x+'.mjs','text/javascript'])]);
 const port=Number(process.env.PORT||4178);
 createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost'),name=url.pathname.slice(1);
