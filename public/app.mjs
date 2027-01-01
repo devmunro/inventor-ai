@@ -104,3 +104,5 @@ renderTemplates();renderFields();renderModel();save();
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
  fetch(new URL('./api/status',import.meta.url)).then(r=>r.json()).then(o=>{$('mode').querySelector('[value="local-ai"]').disabled=!o.localAI;}).catch(()=>{});
 }
+
+import './photo.mjs';
