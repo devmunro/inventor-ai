@@ -32,3 +32,7 @@ The initial release's geometry, unit, HTTP and static production build checks pa
 ## Release gate
 
 No public inference service. Do not claim manufacturing certification, arbitrary CAD geometry, comprehensive accessibility or live AI inference from mock tests. Keep source and static demonstration credentials-free.
+
+## Detailed drawing verification
+
+`tests/drawings.test.mjs` verifies all four templates, dimension/offset consistency, volume accounting, section selection, cavity geometry, invalid inputs and extreme dimensions. The dossier and one divider drawing were exported and rendered with Inkscape for inspection. Browser end-to-end and real local model inference remain unverified.

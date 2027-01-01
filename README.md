@@ -196,3 +196,7 @@ The implementation uses original code and geometry, not copied source or proprie
 ---
 
 Built for iterative product concept exploration. Every component remains bounded and editable.
+
+### Detailed blueprint dossier (v0.2)
+
+The live **Blueprint dossier** panel reports dimensions, datum offsets, solid volume, assembly cavity and a conceptual assembly sequence. Export the four-view SVG dossier with plan, front, right and hatched section A–A; the plan shows the mid-depth cutting plane. The component detail export contains three orthographic views at an auto-fitted scale and its location in the assembly. All measurements derive from the validated box geometry and update with the model. Each component has quantity one; volume is theoretical solid volume, not manufacturing material usage. The illustrated ±0.5 mm allowance is a planning example only, not an assigned tolerance or guaranteed fit. Joining, clearances, fasteners, materials and production suitability require independent engineering review. See [detailed dossier example](examples/organiser-dossier.svg) and [divider detail](examples/organiser-divider-detail.svg).

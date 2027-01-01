@@ -13,3 +13,10 @@
 ### Known limitations
 
 The isometric renderer is a 2.5-D SVG projection, not orbitable CAD. No Boolean unions, arbitrary custom geometry, construction details, or fabrication tolerances. Local model needs independent live testing.
+
+## 0.2.0 — Detailed concept dossiers
+
+- Geometry-derived plan, front, side and hatched mid-depth section; cut plane shown in plan.
+- Per-component orthographic drawings, nominal XYZ dimensions, datum offsets, quantity and volume.
+- Assembly sequence, cavity and clear compartment dimensions, aggregate solid volume, and explicit tolerance-review notes.
+- Downloads as SVG, with detail data in the JSON project export. Dossiers are concept documentation; the example ±0.5 mm allowance is not a validated or assigned tolerance.
