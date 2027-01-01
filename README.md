@@ -206,3 +206,7 @@ The live **Blueprint dossier** panel reports dimensions, datum offsets, solid vo
 Upload a photo of an everyday passive object to produce a conceptual component map, separated component study and evidence register via Gemini. The new blueprint has a dark navy drafting grid, white original linework, numbered regions, and a revision title block. Material/assembly hypotheses and image-relative geometry are explicitly labelled; one photo cannot establish exact sizes or hidden structures.
 
 The online preview runs the offline sample without calling an AI or uploading a photo. For real analysis, configure your server-only Gemini API key and a supported vision model in a private shell; run the local server and explicitly approve each image request. See [photo workflow, architecture, limitations and security](docs/photo-to-blueprint.md). Existing parametric templates, measured orthographic drawings and CAD-friendly exports are retained.
+
+### v0.4 editor refresh
+
+Canvas-first Photo and Model workspaces, responsive portrait/landscape drawing views, contextual source/parts panels, zoom inspector and compact export controls. [Mobbin reference review, design critique and UX architecture](docs/editor-ux.md). No external UI asset dependencies.

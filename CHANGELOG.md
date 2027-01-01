@@ -27,3 +27,9 @@ The isometric renderer is a 2.5-D SVG projection, not orbitable CAD. No Boolean 
 - Responsive photographic blueprint studio with illustrative offline sample, gridded drafting sheet, separated symbolic component views and evidence register.
 - Relative image geometry (not measurements), optional user-entered reference note, observed/inferred visual labels and separate SVG/JSON exports.
 - Bounded payloads and response streams, fixed HTTPS endpoint, explicit consent, request throttling, no credential or image persistence; additional mocked API and security tests.
+
+## 0.4.0 — 2027-01-01
+
+- Refined canvas-first editor based on reviewed Mobbin references; separate Photo/Model workspaces, calm design tokens, compact actions, contextual drawers.
+- Portrait mobile drawing from the same validated regions; accessible focus and gated details/export controls.
+- Retains all existing parametric features, exports and Gemini safety boundaries.

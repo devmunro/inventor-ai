@@ -2,7 +2,7 @@
 
 ## Try it
 
-The static GitHub Pages/standalone build is an **offline illustrative sample**, not a live AI service. Open the studio and choose **Try sample** to generate an example drawing plus evidence register. Selecting a photograph locally only previews it; nothing is transmitted.
+The static GitHub Pages/standalone build is an **offline illustrative sample**, not a live AI service. Open the studio and choose **Open sample** to generate an example drawing plus evidence register. Selecting a photograph locally only previews it; nothing is transmitted.
 
 For genuine image analysis run the local Node server on your own computer. Install Node 20+ and obtain a Gemini API key from Google's AI Studio, following Google account rules and your project's budget controls. Never paste the key into browser JavaScript, commit it, or share it in chat.
 

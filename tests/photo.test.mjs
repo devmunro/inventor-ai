@@ -63,3 +63,10 @@ test('HTTP photo endpoint blocks cross-origin/missing-origin and missing consent
  for(const name of ['photo.mjs','photo-schema.mjs','photo-drawing.mjs']){r=await fetch(origin+'/'+name);assert.equal(r.status,200)}
  r=await fetch(origin+'/gemini.mjs');assert.equal(r.status,404);
 });
+
+test('portrait mobile drawing shares validated data, all component IDs and relative-only title block',()=>{
+ const svg=photoDrawing(sample,{layout:'portrait',source:'sample'});
+ assert.match(svg,/viewBox="0 0 680 1117"/);assert(svg.includes('SCALE: NTS'));assert(svg.includes('Relative image units'));
+ for(let i=1;i<=sample.parts.length;i++)assert(svg.includes('P'+String(i).padStart(2,'0')));
+ assert(svg.includes('ILLUSTRATIVE SAMPLE'));assert(svg.includes('stroke-dasharray'));
+});
