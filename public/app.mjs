@@ -1,6 +1,7 @@
 import {TEMPLATES,LIMITS,baseSpec,validateSpec,partsOf,verifyGeometry,boundsOf} from './domain.mjs';
 import {stlPart,objAssembly,dxfDrawing,svgDrawing} from './exports.mjs';
 import {renderIso,renderOrthographic} from './views.mjs';
+import {validateRequest,demoProposal} from './brief.mjs';
 const $=id=>document.getElementById(id);
 const storage='inventor-ai-concept-v1';
 let spec=baseSpec(),view='iso',selected='P01',explosion=32,labels=true;
@@ -14,12 +15,9 @@ function renderTemplates(){
  for(const [key,data] of Object.entries(TEMPLATES)){
   const b=node('button',{cls:'template-button'+(spec.template===key?' active':'')});b.type='button';b.setAttribute('aria-pressed',String(spec.template===key));b.innerHTML=icon;b.append(node('span',{text:data.label}));b.addEventListener('click',()=>changeTemplate(key));$('templates').append(b);
  }
- // Mobile template switcher, available independently of sidebar.
- if(!$('templatePicker')){
-  const s=node('select');s.id='templatePicker';s.setAttribute('aria-label','Object template');
-  for(const [key,data] of Object.entries(TEMPLATES)){const opt=node('option',{text:data.label});opt.value=key;s.append(opt);}
-  s.addEventListener('change',()=>changeTemplate(s.value));
-  $('mode').before(s);
+ if (!$('templatePicker').options.length){
+  for(const [key,data] of Object.entries(TEMPLATES)){const opt=node('option',{text:data.label});opt.value=key;$('templatePicker').append(opt);}
+  $('templatePicker').addEventListener('change',()=>changeTemplate($('templatePicker').value));
  }
  $('templatePicker').value=spec.template;
 }
@@ -62,8 +60,13 @@ $('labels').addEventListener('click',()=>{labels=!labels;$('labels').setAttribut
 $('generate').addEventListener('click',async()=>{
  const button=$('generate');button.disabled=true;status('Generating dimensions…');
  try{
-  const res=await fetch('/api/propose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({template:spec.template,mode:$('mode').value,idea:$('idea').value})});
-  const payload=await res.json();if(!res.ok)throw Error(payload.error||'Generation failed');
+  const request=validateRequest({template:spec.template,mode:$('mode').value,idea:$('idea').value});
+  let payload;
+  if(request.mode==='demo') payload={spec:demoProposal(request),source:'demo'};
+  else {
+   const res=await fetch(new URL('./api/propose',import.meta.url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
+   payload=await res.json();if(!res.ok)throw Error(payload.error||'Generation failed');
+  }
   spec=validateSpec(payload.spec);selected='P01';$('providerTag').textContent=payload.source==='local-ai'?'LOCAL AI':'OFFLINE DEMO';renderFields();renderModel();save();
   status(payload.source==='local-ai'?'Local AI dimensions validated. Review before exporting.':'Offline template generated. No AI model was called.');
  }catch(e){status(e.message,true)}finally{button.disabled=false}
@@ -82,5 +85,7 @@ document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click'
  if(b.dataset.export==='obj')download(file+'-assembly.obj',objAssembly(spec),'model/obj');
  if(b.dataset.export==='json')download(file+'-project.json',JSON.stringify({version:1,units:'mm',spec,parts:ps,notice:'Concept only; no fabrication guarantees.'},null,2),'application/json');
 }));
-try{const r=await fetch('/api/status');const o=await r.json();$('mode').querySelector('[value="local-ai"]').disabled=!o.localAI;}catch{}
 renderTemplates();renderFields();renderModel();save();
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)){
+ fetch(new URL('./api/status',import.meta.url)).then(r=>r.json()).then(o=>{$('mode').querySelector('[value="local-ai"]').disabled=!o.localAI;}).catch(()=>{});
+}

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#162339"/><title>Inventor AI • Concept Studio</title><link rel="stylesheet" href="/styles.css"/></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#162339"/><title>Inventor AI • Concept Studio</title><link rel="stylesheet" href="./styles.css"/></head>
 <body>
 <a class="skip" href="#workspace">Skip to workspace</a>
 <div class="shell">
 <aside class="sidebar" aria-label="Project sidebar">
-  <a class="brand" href="/" aria-label="Inventor AI home"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>inventor<span class="brand-accent">.</span> <small>AI</small></span></a>
+  <a class="brand" href="./" aria-label="Inventor AI home"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>inventor<span class="brand-accent">.</span> <small>AI</small></span></a>
   <div class="workspace-name"><span class="workspace-avatar">I</span><div><strong>My workspace</strong><small>Personal project space</small></div><span class="muted">⌄</span></div>
   <div class="side-label">WORKSPACE</div>
   <button class="nav-link active" id="nav-project"><span>◫</span> Concept studio</button>
@@ -22,7 +22,7 @@
 <div class="content">
 <div class="page-heading"><div><div class="eyebrow"><span class="accent-line"></span> PRODUCT CONCEPT / 001</div><h1>Inventor Studio<span class="blue-dot">.</span></h1><p>Turn everyday ideas into clear, editable product blueprints.</p></div><div class="status-pill"><span></span> Concept only</div></div>
 <section class="idea-card" aria-labelledby="idea-title">
-  <div class="idea-icon">✧</div><div class="idea-content"><div class="idea-heading"><h2 id="idea-title">What do you want to make?</h2><span class="micro-tag" id="providerTag">OFFLINE DEMO</span></div><label class="sr-only" for="idea">Describe your everyday object</label><textarea id="idea" maxlength="500" rows="2" placeholder="e.g. A desk organiser, 220 x 130 x 55 mm, with 3 dividers">A compact desk organiser for stationery, 200 x 120 x 65 mm with 2 dividers.</textarea><div class="idea-footer"><label for="mode">Generation mode</label><select id="mode"><option value="demo">Offline demo</option><option value="local-ai" disabled>Local AI (Ollama)</option></select><button class="button primary" id="generate" type="button"><span>✧</span> Generate concept</button></div><div id="generationStatus" class="message" role="status" aria-live="polite">Template-based preview. Local AI requires a configured model.</div></div>
+  <div class="idea-icon">✧</div><div class="idea-content"><div class="idea-heading"><h2 id="idea-title">What do you want to make?</h2><span class="micro-tag" id="providerTag">OFFLINE DEMO</span></div><label class="sr-only" for="idea">Describe your everyday object</label><textarea id="idea" maxlength="500" rows="2" placeholder="e.g. A desk organiser, 220 x 130 x 55 mm, with 3 dividers">A compact desk organiser for stationery, 200 x 120 x 65 mm with 2 dividers.</textarea><div class="idea-footer"><label for="templatePicker">Template</label><select id="templatePicker" aria-label="Object template"></select><label for="mode">Mode</label><select id="mode"><option value="demo">Offline demo</option><option value="local-ai" disabled>Local AI (Ollama)</option></select><button class="button primary" id="generate" type="button"><span>✧</span> Generate concept</button></div><div id="generationStatus" class="message" role="status" aria-live="polite">Template-based preview. Local AI requires a configured model.</div></div>
 </section>
 <div class="workbench">
 <section class="canvas-card" aria-label="Concept drawings">
@@ -52,5 +52,5 @@
 </section>
 <footer>INVENTOR AI v0.1 <span>•</span> Preliminary concept drawings, not certified manufacturing instructions. No fit, material, load, electrical or environmental guarantees.</footer>
 </div></main></div>
-<script type="module" src="/app.mjs"></script>
+<script type="module" src="./app.mjs"></script>
 </body></html>
