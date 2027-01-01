@@ -6,6 +6,8 @@ const $=id=>document.getElementById(id);
 const storage='inventor-ai-concept-v1';
 let spec=baseSpec(),view='iso',selected='P01',explosion=32,labels=true;
 try{const value=localStorage.getItem(storage);if(value)spec=validateSpec(JSON.parse(value));}catch{}
+let validInput=true;
+const setValidInput=(valid,error='')=>{validInput=valid;$('validationMessage').textContent=error;document.querySelectorAll('[data-export]').forEach(b=>b.disabled=!valid);};
 const fieldLabels={width:'Width',depth:'Depth',height:'Height',thickness:'Wall thickness',dividers:'Dividers'};
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 12 3l9 5v9l-9 5-9-5V8zm0 0 9 5 9-5m-9 5v9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 function node(tag,options={}){const e=document.createElement(tag);if(options.cls)e.className=options.cls;if(options.text)e.textContent=options.text;return e;}
@@ -27,9 +29,9 @@ function renderFields(){
   const c=node('div',{cls:'field'}),l=node('label',{text:fieldLabels[key]});l.htmlFor=key;
   const w=node('div',{cls:'input-wrap'}),n=node('input');n.id=key;n.type='number';n.step='1';n.min=min;n.max=max;n.value=spec[key];n.disabled=key==='dividers'&&spec.template!=='organiser';
   n.addEventListener('input',()=>{
-   const candidate={...spec,[key]:n.valueAsNumber};
-   try{spec=validateSpec(candidate);$('validationMessage').textContent='';n.removeAttribute('aria-invalid');renderModel();save();}
-   catch(e){$('validationMessage').textContent=e.message;n.setAttribute('aria-invalid','true');}
+   const candidate={template:spec.template,...Object.fromEntries(Object.keys(LIMITS).map(k=>[k,$(k).valueAsNumber]))};
+   try{spec=validateSpec(candidate);setValidInput(true);document.querySelectorAll('#dimensionFields input').forEach(x=>x.removeAttribute('aria-invalid'));renderModel();save();}
+   catch(e){setValidInput(false,e.message+' Showing the last valid geometry. Exports paused.');n.setAttribute('aria-invalid','true');}
   });w.append(n,node('span',{text:key==='dividers'?'pcs':'mm'}));c.append(l,w);$('dimensionFields').append(c);
  }
 }
@@ -51,7 +53,7 @@ function renderModel(){
  const part=ps.find(p=>p.id===selected);$('stlName').textContent=part.id+' · '+part.name;
  document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===view;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
 }
-function changeTemplate(key){spec=baseSpec(key);selected='P01';$('idea').value=TEMPLATES[key].description;renderTemplates();renderFields();renderModel();$('validationMessage').textContent='';status('Template loaded. Dimensions can be edited directly.');save();}
+function changeTemplate(key){spec=baseSpec(key);selected='P01';$('idea').value=TEMPLATES[key].description;renderTemplates();renderFields();renderModel();setValidInput(true);$('providerTag').textContent='OFFLINE DEMO';status('Template loaded. Dimensions can be edited directly.');save();}
 function download(name,contents,mime='text/plain'){const blob=new Blob([contents],{type:mime});const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('view-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){view=b.dataset.view;renderModel();}});
 $('explode').addEventListener('input',()=>{explosion=Number($('explode').value);renderModel()});
@@ -67,7 +69,7 @@ $('generate').addEventListener('click',async()=>{
    const res=await fetch(new URL('./api/propose',import.meta.url),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
    payload=await res.json();if(!res.ok)throw Error(payload.error||'Generation failed');
   }
-  spec=validateSpec(payload.spec);selected='P01';$('providerTag').textContent=payload.source==='local-ai'?'LOCAL AI':'OFFLINE DEMO';renderFields();renderModel();save();
+  spec=validateSpec(payload.spec);selected='P01';$('providerTag').textContent=payload.source==='local-ai'?'LOCAL AI':'OFFLINE DEMO';renderFields();renderModel();setValidInput(true);save();
   status(payload.source==='local-ai'?'Local AI dimensions validated. Review before exporting.':'Offline template generated. No AI model was called.');
  }catch(e){status(e.message,true)}finally{button.disabled=false}
 });
@@ -78,11 +80,12 @@ $('nav-library').addEventListener('click',()=>{$('templatePicker').scrollIntoVie
 $('nav-settings').addEventListener('click',()=>$('parameters').scrollIntoView({block:'start'}));
 document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>{
  const ps=partsOf(spec),projection=view==='iso'?'top':view,file=spec.template;
- if(!verifyGeometry(ps)){status('The model geometry could not be verified.',true);return;}
+ if(!validInput||!verifyGeometry(ps)){status('The model geometry could not be verified.',true);return;}
  if(b.dataset.export==='svg')download(file+'-'+projection+'.svg',svgDrawing(spec,projection),'image/svg+xml');
  if(b.dataset.export==='dxf')download(file+'-'+projection+'.dxf',dxfDrawing(spec,projection),'application/dxf');
  if(b.dataset.export==='stl')download(file+'-'+selected+'.stl',stlPart(spec,selected),'model/stl');
  if(b.dataset.export==='obj')download(file+'-assembly.obj',objAssembly(spec),'model/obj');
+ if(b.dataset.export==='csv'){const rows=['Part ID,Component,Width (mm),Depth (mm),Height (mm),Quantity',...ps.map(p=>[p.id,p.name,p.sx,p.sy,p.sz,1].map(v=>String(v)).join(','))];download(file+'-bill-of-materials.csv',rows.join('\n')+'\n','text/csv');}
  if(b.dataset.export==='json')download(file+'-project.json',JSON.stringify({version:1,units:'mm',spec,parts:ps,notice:'Concept only; no fabrication guarantees.'},null,2),'application/json');
 }));
 renderTemplates();renderFields();renderModel();save();

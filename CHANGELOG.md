@@ -1,0 +1,15 @@
+# Changelog
+
+## v0.1.0 — 2027-01-01
+
+- First standalone Inventor AI prototype.
+- Four deterministic, strictly validated desktop-object templates.
+- Parametric views, selectable component inspector and exploded separation.
+- Individual closed mesh STL, separate component OBJ, SVG, DXF, CSV and JSON exports.
+- Local-only HTTP API with optional schema-constrained Ollama provider.
+- Zero runtime dependencies; offline static demo and reproducible production build.
+- Automated geometry, API, provider and packaging checks plus documented manual QA.
+
+### Known limitations
+
+The isometric renderer is a 2.5-D SVG projection, not orbitable CAD. No Boolean unions, arbitrary custom geometry, construction details, or fabrication tolerances. Local model needs independent live testing.
