@@ -82,13 +82,19 @@ function initPhotoStudio(){
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  el('photo-source-toggle').addEventListener('click',()=>{const open=el('photo-source-panel').hidden;setSource(open);if(open)el('photo-file').focus({preventScroll:true})});
- el('photo-source-close').addEventListener('click',()=>{setSource(false);el('photo-source-toggle').focus()});
+ const closeSource=()=>{setSource(false);el('photo-source-toggle').focus({preventScroll:true})};
+ const closeDetails=()=>{setDetails(false);el('photo-details-toggle').focus({preventScroll:true})};
+ el('photo-source-close').addEventListener('click',closeSource);
  el('photo-details-toggle').addEventListener('click',()=>{if(result){const open=el('photo-details-panel').hidden;setDetails(open);if(open)el('photo-details-close').focus({preventScroll:true})}});
- el('photo-details-close').addEventListener('click',()=>{setDetails(false);el('photo-details-toggle').focus()});
+ el('photo-details-close').addEventListener('click',closeDetails);
  el('photo-export-toggle').addEventListener('click',()=>{if(result)el('photo-export-dialog').showModal()});
  el('photo-export-close').addEventListener('click',()=>el('photo-export-dialog').close());
  mobile.addEventListener('change',()=>{setDetails(false);setSource(!mobile.matches);displayDrawing()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('photo-dialog').open&&!el('photo-export-dialog').open){if(!el('photo-details-panel').hidden)setDetails(false);else if(mobile.matches&&!el('photo-source-panel').hidden)setSource(false)}});
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||el('photo-studio').hidden||el('photo-dialog').open||el('photo-export-dialog').open)return;
+  if(!el('photo-details-panel').hidden){e.preventDefault();closeDetails()}
+  else if(mobile.matches&&!el('photo-source-panel').hidden){e.preventDefault();closeSource()}
+ });
  const updateZoom=()=>{el('photo-dialog-image').className='zoom-'+zoom;el('photo-zoom-out').disabled=zoom<=1;el('photo-zoom-in').disabled=zoom>=4};
  el('photo-expand').addEventListener('click',()=>{if(!result)return;el('photo-dialog-image').src=el('photo-blueprint').src;zoom=1;updateZoom();el('photo-dialog').showModal()});
  el('photo-dialog-close').addEventListener('click',()=>el('photo-dialog').close());
