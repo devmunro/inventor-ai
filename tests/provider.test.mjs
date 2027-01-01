@@ -17,7 +17,7 @@ test('local AI response schema and template enforced', async()=>{
 test('local AI never silently falls back',async()=>{await assert.rejects(createProvider({model:''}).propose({...req,mode:'local-ai'}));});
 test('HTTP API validates requests and cross-origin guard',async(t)=>{
  const app=createApp(createProvider({model:''}));await new Promise(ok=>app.listen(0,'127.0.0.1',ok));t.after(()=>app.close());const u='http://127.0.0.1:'+app.address().port;
- let r=await fetch(u+'/api/status');assert.deepEqual(await r.json(),{localAI:false});
+ let r=await fetch(u+'/api/status');assert.deepEqual(await r.json(),{localAI:false,gemini:false});
  r=await fetch(u+'/api/propose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(req)});assert.equal(r.status,200);assert.equal((await r.json()).source,'demo');assert.equal(r.headers.get('x-content-type-options'),'nosniff');
  r=await fetch(u+'/api/propose',{method:'POST',headers:{'Content-Type':'application/json','Origin':'http://foreign.example'},body:JSON.stringify(req)});assert.equal(r.status,403);
 });
